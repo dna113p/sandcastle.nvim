@@ -4,7 +4,8 @@ A dark Neovim colorscheme inspired by the [CodeSandbox VS Code theme](https://gi
 
 ## Features
 
-- High contrast dark theme with lime green accents
+- Two styles: high contrast (default) and medium contrast
+- Dark theme with lime green accents
 - Tree-sitter and LSP semantic token support
 - 12+ plugin integrations out of the box
 - Transparent background option
@@ -15,7 +16,7 @@ A dark Neovim colorscheme inspired by the [CodeSandbox VS Code theme](https://gi
 
 ```lua
 {
-  "your-username/sandcastle.nvim",
+  "dna113p/sandcastle.nvim",
   lazy = false,
   priority = 1000,
   config = function()
@@ -29,7 +30,7 @@ A dark Neovim colorscheme inspired by the [CodeSandbox VS Code theme](https://gi
 
 ```lua
 use {
-  "your-username/sandcastle.nvim",
+  "dna113p/sandcastle.nvim",
   config = function()
     require("sandcastle").setup()
     vim.cmd.colorscheme("sandcastle")
@@ -41,15 +42,15 @@ use {
 
 ```lua
 require("sandcastle").setup({
-  transparent_background = false,
-  terminal_colors = true,
+  style = "default",              -- "default" (high contrast) or "medium" (reduced contrast)
+  transparent_background = false, -- set to true for transparent background
+  terminal_colors = true,         -- set terminal colors (0-15)
   integrations = {
     telescope = true,
     cmp = true,
     gitsigns = true,
     nvim_tree = true,
     neo_tree = true,
-    lualine = true,
     bufferline = true,
     indent_blankline = true,
     which_key = true,
@@ -57,10 +58,9 @@ require("sandcastle").setup({
     mason = true,
     notify = true,
     mini = true,
-    native_lsp = true,
-    treesitter = true,
   },
 })
+-- Note: Tree-sitter and LSP highlights are always loaded.
 ```
 
 ## Supported Plugins

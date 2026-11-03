@@ -4,6 +4,7 @@
 local M = {}
 
 M.options = {
+  style = "default", -- "default" (high contrast) or "medium" (reduced contrast)
   transparent_background = false,
   terminal_colors = true,
   integrations = {
@@ -98,6 +99,16 @@ function M.load()
   vim.g.colors_name = "sandcastle"
   vim.o.termguicolors = true
   vim.o.background = "dark"
+
+  -- Clear cached modules so palette and groups pick up current options
+  for mod_name, _ in pairs(package.loaded) do
+    if mod_name:match("^sandcastle%.") then
+      package.loaded[mod_name] = nil
+    end
+  end
+
+  -- Apply selected style to palette
+  require("sandcastle.palette").set_style(M.options.style)
 
   -- Load core highlight groups
   local editor = require("sandcastle.groups.editor").get()
